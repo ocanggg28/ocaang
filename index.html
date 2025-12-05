@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <title>Klinik Sehat - Layanan Kesehatan Profesional</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canva SDKs -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Smooth transitions for theme & font changes */
+    .app-wrapper * {
+      transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Hero animations */
+    .hero-blob {
+      animation: float-blob 9s ease-in-out infinite;
+    }
+
+    .hero-stethoscope {
+      animation: float-icon 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .hero-pulse-ring {
+      animation: pulse-ring 2.8s ease-out infinite;
+      transform-origin: center;
+    }
+
+    .hero-fade-in-up {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fade-in-up 0.9s ease-out forwards;
+    }
+
+    .hero-fade-in-up-2 {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fade-in-up 1s ease-out forwards;
+      animation-delay: 0.12s;
+    }
+
+    .hero-fade-in-up-3 {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fade-in-up 1.1s ease-out forwards;
+      animation-delay: 0.24s;
+    }
+
+    .hero-fade-in-scale {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+      animation: fade-in-scale 1s ease-out forwards;
+      animation-delay: 0.2s;
+    }
+
+    .nav-link-active {
+      position: relative;
+    }
+
+    .nav-link-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+    }
+
+    .card-hover-elevate:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary-glow:hover {
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost-soft:hover {
+      transform: translateY(-1px);
+    }
+
+    @keyframes float-blob {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      25% {
+        transform: translate(6px, -8px) scale(1.04);
+      }
+      50% {
+        transform: translate(-4px, 4px) scale(0.98);
+      }
+      75% {
+        transform: translate(6px, 4px) scale(1.03);
+      }
+    }
+
+    @keyframes float-icon {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(-3deg);
+      }
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.7;
+      }
+      70% {
+        transform: scale(1.25);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.35);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fade-in-up {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fade-in-scale {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Focus outline for accessibility */
+    .focus-outline:focus-visible {
+      outline: 3px solid rgba(59, 130, 246, 0.9);
+      outline-offset: 2px;
+    }
+
+    /* Toast notification styles */
+    .toast-notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toast-slide-in 0.4s ease-out forwards;
+      max-width: 90%;
+    }
+
+    .toast-success {
+      background-color: #059669;
+      color: #ecfdf3;
+      border: 1px solid #047857;
+    }
+
+    .toast-error {
+      background-color: #dc2626;
+      color: #fef2f2;
+      border: 1px solid #b91c1c;
+    }
+
+    .toast-notification.toast-hide {
+      animation: toast-slide-out 0.3s ease-in forwards;
+    }
+
+    @keyframes toast-slide-in {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes toast-slide-out {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+    }
+
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Form validation styles */
+    .validation-error {
+      color: #dc2626;
+      font-size: 11px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .validation-error.show {
+      display: block;
+    }
+
+    input.error, select.error, textarea.error {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+    }
+
+    input.success, select.success, textarea.success {
+      border-color: #059669 !important;
+      background-color: #f0fdf4 !important;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  
+  <!-- Google Apps Script Configuration -->
+  <script>
+    // ⚠️ GANTI INI DENGAN URL GOOGLE APPS SCRIPT ANDA ⚠️
+    // Cara dapatkan URL:
+    // 1. Buka Google Apps Script
+    // 2. Deploy > New deployment > Web app
+    // 3. Set "Execute as" to "Me"
+    // 4. Set "Who has access" to "Anyone"
+    // 5. Klik Deploy dan salin URL
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxVrXypmy_JN0QeXr3CeKf7cXAY1812WI7DqT5UzRVyl0JcXDLHAHWEYOvhIrG6h1-BQg/exec';
+  </script>
+ </head>
+ <body class="w-full h-full">
+  <div id="app-root" class="app-wrapper w-full h-full bg-emerald-50 flex">
+   <div class="w-full max-w-6xl mx-auto px-6 py-6 flex flex-col gap-8">
+    <!-- HEADER / NAV -->
+    <header class="w-full">
+     <nav class="w-full flex items-center justify-between rounded-2xl px-5 py-3 bg-white/90 backdrop-blur shadow-md">
+      <div class="flex items-center gap-3">
+       <!-- Simple medical logo using SVG -->
+       <div class="w-10 h-10 rounded-2xl flex items-center justify-center bg-emerald-100">
+        <svg class="w-6 h-6" viewbox="0 0 24 24" aria-hidden="true">
+         <rect x="10" y="3" width="4" height="18" rx="1.2"></rect>
+         <rect x="3" y="10" width="18" height="4" rx="1.2"></rect>
+        </svg>
+       </div>
+       <div class="flex flex-col">
+        <span id="brand-title" class="font-semibold leading-tight">Klinik Sehat</span>
+        <span id="brand-tagline" class="text-xs opacity-80 leading-tight">Layanan kesehatan modern &amp; humanis</span>
+       </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+       <button type="button" data-target="hero" class="nav-link focus-outline text-emerald-900 nav-link-active"> Beranda </button>
+       <button type="button" data-target="services" class="nav-link focus-outline text-emerald-800/80 hover:text-emerald-900"> Layanan </button>
+       <button type="button" data-target="about" class="nav-link focus-outline text-emerald-800/80 hover:text-emerald-900"> Tentang </button>
+       <button type="button" data-target="contact" class="nav-link focus-outline text-emerald-800/80 hover:text-emerald-900"> Kontak </button>
+      </div>
+      <div class="hidden md:flex items-center gap-3">
+       <span class="text-xs font-medium px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-100"> Buka: 08.00 - 21.00 </span>
+       <button id="nav-cta" type="button" class="focus-outline btn-primary-glow rounded-full px-4 py-2 text-xs font-semibold shadow-sm"> Buat Janji Cepat </button>
+      </div>
+     </nav>
+    </header>
+    
+    <!-- MAIN -->
+    <main class="flex-1 flex flex-col gap-10" aria-label="Konten utama">
+     <!-- HERO SECTION -->
+     <section id="hero" class="w-full rounded-3xl px-6 py-8 md:px-10 md:py-10 flex flex-col md:flex-row gap-10 items-center overflow-hidden relative">
+      <!-- Animated background masks -->
+      <div class="absolute -right-20 -top-32 w-80 h-80 rounded-full hero-blob opacity-70 pointer-events-none"></div>
+      <div class="absolute -left-16 bottom-0 w-60 h-60 rounded-full opacity-60 pointer-events-none"></div>
+      <div class="relative flex-1 flex flex-col gap-6 z-10">
+       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/80 shadow-sm hero-fade-in-up">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>Prioritas kami: keselamatan &amp; kenyamanan Anda</span>
+       </div>
+       <div class="space-y-4 hero-fade-in-up-2">
+        <h1 id="hero-title" class="font-bold tracking-tight">Klinik Kesehatan Keluarga <span class="block">Modern &amp; Terpercaya</span></h1>
+        <p id="hero-subtitle" class="max-w-xl text-sm md:text-base opacity-90">Konsultasi dokter umum, spesialis, dan layanan penunjang dalam satu tempat. Sistem janji temu yang ringkas, tanpa antre panjang, dengan pendekatan yang hangat dan profesional.</p>
+       </div>
+       <div class="flex flex-wrap items-center gap-4 hero-fade-in-up-3">
+        <button id="hero-cta-primary" type="button" class="focus-outline btn-primary-glow rounded-full px-5 py-2.5 text-sm font-semibold shadow-md"> Buat Janji Sekarang </button>
+        <button id="hero-cta-secondary" type="button" class="focus-outline btn-ghost-soft rounded-full px-4 py-2 text-sm font-semibold
